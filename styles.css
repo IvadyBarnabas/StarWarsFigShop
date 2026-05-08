@@ -1,0 +1,298 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: "Segoe UI", sans-serif;
+    background:
+    radial-gradient(circle at top, rgba(255,215,0,0.12), transparent 30%),
+    #070b14;
+    color: white;
+    min-height: 100vh;
+}
+
+main{
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    grid-template-rows: 120px 1fr 70px;
+    grid-template-areas:
+    "header header"
+    "aside article"
+    "footer footer";
+}
+
+#h{
+    grid-area: header;
+    display: grid;
+    place-items: center;
+    background:
+    linear-gradient(to right,#000,#111827,#000);
+    border-bottom: 2px solid #ffd700;
+    box-shadow: 0 0 25px rgba(255,215,0,0.25);
+}
+
+#h h1{
+    color: #ffd700;
+    font-size: 3rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-shadow:
+    0 0 12px rgba(255,215,0,0.7);
+}
+
+#as{
+    grid-area: aside;
+    background-color: rgba(8,10,18,0.95);
+    border-right: 1px solid rgba(255,215,0,0.15);
+    padding: 30px 15px;
+}
+
+nav ul{
+    list-style: none;
+    display: grid;
+    gap: 15px;
+}
+
+nav a{
+    text-decoration: none;
+    color: white;
+    background: rgba(255,255,255,0.04);
+    padding: 15px;
+    border-radius: 14px;
+    border: 1px solid transparent;
+    transition: 0.3s;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+nav a:hover{
+    border-color: #ffd700;
+    color: #ffd700;
+    background: rgba(255,215,0,0.08);
+    transform: translateX(4px);
+}
+
+#ar{
+    grid-area: article;
+    padding: 50px;
+    display: grid;
+    gap: 50px;
+}
+
+.fejléc{
+    display: grid;
+    gap: 15px;
+    text-align: center;
+}
+
+.fejléc h1{
+    font-size: 2.5rem;
+}
+
+.fejléc h2{
+    color: #ffd700;
+}
+
+.kartyak{
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+    gap: 35px;
+}
+
+.kartya{
+    position: relative;
+    background:
+    linear-gradient(145deg,
+    rgba(18,20,30,0.95),
+    rgba(10,10,18,0.95));
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid rgba(255,215,0,0.12);
+    transition: 0.4s;
+    display: grid;
+    grid-template-rows: 320px auto auto auto;
+    cursor: pointer;
+}
+
+.kartya:hover{
+    transform: translateY(-10px);
+    border-color: rgba(255,215,0,0.6);
+    box-shadow:
+    0 0 25px rgba(255,215,0,0.15);
+}
+
+.kartya img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.kartya p,
+.kartya h3{
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.series{
+    color: #ffd700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 1px;
+    padding-top: 20px;
+}
+
+.kartya h3{
+    font-size: 1.2rem;
+    line-height: 1.4;
+    padding-top: 10px;
+}
+
+.ar{
+    color: #7CFF6B;
+    font-size: 1.4rem;
+    font-weight: bold;
+    padding-top: 18px;
+    padding-bottom: 25px;
+}
+
+.status{
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 5;
+
+    padding: 8px 14px;
+    border-radius: 999px;
+
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+
+    backdrop-filter: blur(6px);
+
+    box-shadow:
+    0 0 15px rgba(0,0,0,0.4);
+}
+
+.raktaron{
+    background-color: rgba(34,197,94,0.18);
+    border: 1px solid #22c55e;
+    color: #7CFF6B;
+}
+
+.elorendeles{
+    background-color: rgba(234,179,8,0.18);
+    border: 1px solid #eab308;
+    color: #ffd700;
+}
+
+.nincs{
+    background-color: rgba(239,68,68,0.18);
+    border: 1px solid #ef4444;
+    color: #ff7b7b;
+}
+
+@media(max-width:900px){
+
+    main{
+        grid-template-columns: 1fr;
+        grid-template-rows: 120px auto 1fr 70px;
+        grid-template-areas:
+        "header"
+        "aside"
+        "article"
+        "footer";
+    }
+
+    nav ul{
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    #h h1{
+        font-size: 2rem;
+        text-align: center;
+    }
+
+    #ar{
+        padding: 30px;
+    }
+}
+.kep{
+    position: relative;
+    width: 100%;
+    height: 320px;
+    overflow: hidden;
+}
+
+.kep img{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.4s;
+}
+
+.elso{
+    opacity: 1;
+}
+
+.masodik{
+    opacity: 0;
+}
+
+.kartya:hover .elso{
+    opacity: 0;
+}
+
+.kartya:hover .masodik{
+    opacity: 1;
+}
+#us{
+    background-color: rgba(255,215,0,0.08);
+    border: 1px solid rgba(255,215,0,0.15);
+    padding: 20px;
+    border-radius: 14px;
+}
+#us p{
+    line-height: 1.6;
+    color: #d1d5db;
+}
+#us h2{
+    color: #ffd700;
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+.infos{
+    display: grid;
+    place-items: center;
+    margin-top: 15px;
+}
+.infos ul{
+    list-style: none;
+    display: grid;
+    gap: 10px;
+}
+.infos a{
+    color: #7CFF6B;
+    text-decoration: none;
+    transition: 0.3s;
+}
+.infos a:hover{
+    color: #22c55e;
+    text-decoration: underline;
+}
+#f{
+    grid-area: footer;
+    display: grid;
+    place-items: center;
+    background:
+    linear-gradient(to right,#000,#111827,#000);
+    border-top: 2px solid #ffd700;
+    box-shadow: 0 0 25px rgba(255,215,0,0.25);
+}
